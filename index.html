@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caso Fast-Delivery: Gestión en entornos VUCA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .case-study {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .case-study h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .scenario {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 3px solid #764ba2;
+        }
+
+        .scenario h3 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .scenario p {
+            line-height: 1.6;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .scenario strong {
+            color: #1e3c72;
+        }
+
+        .action-box {
+            background: #e7f3ff;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+            border-left: 3px solid #2a5298;
+        }
+
+        .interactive-box {
+            background: #fff9e6;
+            border-left: 3px solid #f39c12;
+        }
+
+        .scenario-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            transition: border-color 0.3s ease;
+        }
+
+        .scenario-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .scenario-submit {
+            background: #f39c12;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .scenario-submit:hover {
+            background: #e67e22;
+            transform: translateY(-2px);
+        }
+
+        .scenario-answer {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            border-radius: 6px;
+            animation: slideIn 0.4s ease;
+        }
+
+        .scenario-answer.show {
+            display: block;
+        }
+
+        .scenario-answer p {
+            margin-bottom: 8px;
+        }
+
+        .scenario-answer p:last-child {
+            margin-bottom: 0;
+        }
+
+        .scenario-answer strong {
+            color: #28a745;
+            font-size: 17px;
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .question-container.answered {
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .question-number {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .question-text {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1e3c72;
+            line-height: 1.5;
+        }
+
+        .options {
+            margin-left: 55px;
+        }
+
+        .option {
+            padding: 15px;
+            margin-bottom: 10px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            display: inline;
+            line-height: 1.5;
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .option.correct::after {
+            content: "✓ Correcta";
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .option.incorrect::after {
+            content: "✗ Incorrecta";
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            margin-left: 55px;
+            line-height: 1.6;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            color: #155724;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            color: #721c24;
+        }
+
+        .feedback-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .submit-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 55px;
+            display: none;
+        }
+
+        .submit-btn.show {
+            display: inline-block;
+        }
+
+        .submit-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .results {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        .results h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .score {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .results p {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        .reset-btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(255,255,255,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .question-text {
+                font-size: 16px;
+            }
+
+            .options {
+                margin-left: 0;
+            }
+
+            .feedback {
+                margin-left: 0;
+            }
+
+            .submit-btn {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📱 El lunes negro de Fast-Delivery</h1>
+            <p>Caso de estudio: Gestión de relaciones en entornos VUCA</p>
+        </div>
+
+        <div class="content">
+            <div class="case-study">
+                <h2>Contexto organizacional</h2>
+                <p>Eres el <strong>Gerente de Operaciones de Fast-Delivery</strong>, una startup peruana de última milla. Tienen el 18% del mercado de Lima y 280 repartidores. Su ventaja competitiva es un algoritmo de IA que prometía entregas en menos de 30 minutos. Hoy es lunes, 7:30 AM, y el entorno VUCA ha golpeado la puerta.</p>
+
+                <div class="scenario">
+                    <h3>📍 Escenario 1: El vacío legal</h3>
+                    <p><strong>El Hecho:</strong> El Ministerio de Trabajo ha publicado un decreto sorpresa: en 48 horas, todos los repartidores deben pasar a planilla con beneficios completos.</p>
+                    <p><strong>El Contexto:</strong> Actualmente, tus repartidores son independientes. Pasarlos a planilla aumentaría tus costos operativos en S/ 2.8 millones al mes, un dinero que la empresa no tiene disponible en caja. El decreto es ambiguo y no explica cómo se fiscalizará a las apps.</p>
+                    <div class="action-box interactive-box">
+                        <p><strong>¿Qué hace el administrador? Aplica:</strong></p>
+                        <input type="text" class="scenario-input" id="scenario1-input" placeholder="Escribe tu respuesta aquí..." />
+                        <button class="scenario-submit" onclick="checkScenario(1)">Verificar</button>
+                        <div class="scenario-answer" id="scenario1-answer">
+                            <p><strong>✓ Respuesta: ENTENDIMIENTO</strong></p>
+                            <p><em>Situación VUCA: Incertidumbre</em></p>
+                            <p><em>La lógica:</em> No se puede cambiar el modelo de negocio en 48 horas sin quebrar. El gerente se reúne con el equipo legal y gremios para interpretar la ley y buscar una prórroga, reduciendo la incertidumbre con información antes de actuar.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scenario">
+                    <h3>📍 Escenario 2: La guerra de los drones</h3>
+                    <p><strong>El Hecho:</strong> Tu competidor principal, TechLogix, acaba de lanzar drones en Lima que entregan pedidos por S/ 3.50 (tu costo promedio es S/ 10.00).</p>
+                    <p><strong>El Contexto:</strong> Tus tres clientes más grandes (Ripley, Wong y Jumbo) te han enviado correos pidiendo una rebaja de tarifas inmediata o se irán con la competencia. El valor estimado de tu empresa ha caído un 20% en solo tres horas debido al pánico de los inversores.</p>
+                    <div class="action-box interactive-box">
+                        <p><strong>¿Qué hace el administrador? Aplica:</strong></p>
+                        <input type="text" class="scenario-input" id="scenario2-input" placeholder="Escribe tu respuesta aquí..." />
+                        <button class="scenario-submit" onclick="checkScenario(2)">Verificar</button>
+                        <div class="scenario-answer" id="scenario2-answer">
+                            <p><strong>✓ Respuesta: VISIÓN</strong></p>
+                            <p><em>Situación VUCA: Volatilidad</em></p>
+                            <p><em>La lógica:</em> Competir en precio contra drones es imposible hoy. El administrador reafirma la visión de la empresa: "No somos transporte, somos confianza y seguridad". Se enfoca en servicios que los drones no pueden hacer (pedidos pesados, frágiles o entrega en edificios altos) para retener a los clientes por valor, no por precio.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scenario">
+                    <h3>📍 Escenario 3: El choque de IAs</h3>
+                    <p><strong>El Hecho:</strong> La Municipalidad de Lima activó un sistema de "Tráfico Inteligente" que bloquea rutas en tiempo real. Tu IA de ruteo no reconoce estas señales y está enviando a los repartidores por calles cerradas.</p>
+                    <p><strong>El Contexto:</strong> Las entregas tienen un retraso de 40 minutos. El NPS (satisfacción del cliente) cayó de 68 a 22 puntos en dos horas. Tienes 340 mensajes de reclamo sin responder y el rating de tu app en Play Store bajó de 4.8 a 3.2 estrellas.</p>
+                    <div class="action-box interactive-box">
+                        <p><strong>¿Qué hace el administrador? Aplica:</strong></p>
+                        <input type="text" class="scenario-input" id="scenario3-input" placeholder="Escribe tu respuesta aquí..." />
+                        <button class="scenario-submit" onclick="checkScenario(3)">Verificar</button>
+                        <div class="scenario-answer" id="scenario3-answer">
+                            <p><strong>✓ Respuesta: AGILIDAD</strong></p>
+                            <p><em>Situación VUCA: Complejidad</em></p>
+                            <p><em>La lógica:</em> Aquí no hay tiempo para estudiar el algoritmo municipal. El administrador ordena pasar a "Plan de Contingencia": usar rutas de Google Maps estándar y enviar un cupón de disculpa automático a cada cliente afectado. Se prioriza salvar la relación con el cliente antes que la perfección técnica.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="quiz">
+                <!-- Las preguntas se generarán dinámicamente aquí -->
+            </div>
+
+            <div class="results" id="results">
+                <h2>🎯 Resultados de tu Evaluación</h2>
+                <div class="score" id="score">0/5</div>
+                <p id="performance-message"></p>
+                <button class="reset-btn" onclick="resetQuiz()">Reintentar Evaluación</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const scenarioAnswers = {
+            1: 'entendimiento',
+            2: 'visión',
+            3: 'agilidad'
+        };
+
+        function checkScenario(scenarioNum) {
+            const input = document.getElementById(`scenario${scenarioNum}-input`);
+            const answer = document.getElementById(`scenario${scenarioNum}-answer`);
+            const userAnswer = input.value.toLowerCase().trim();
+            
+            // Normalizar respuesta del usuario (quitar tildes y caracteres especiales)
+            const normalizedAnswer = userAnswer
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+            
+            const correctAnswer = scenarioAnswers[scenarioNum];
+            
+            if (normalizedAnswer === correctAnswer || 
+                normalizedAnswer === correctAnswer.normalize("NFD").replace(/[\u0300-\u036f]/g, "")) {
+                answer.classList.add('show');
+                input.disabled = true;
+                input.style.borderColor = '#28a745';
+                input.style.background = '#d4edda';
+                
+                // Ocultar botón de verificar
+                event.target.style.display = 'none';
+            } else if (userAnswer === '') {
+                alert('Por favor, escribe tu respuesta antes de verificar.');
+            } else {
+                // Mostrar pista
+                alert(`❌ Incorrecto. Pista: Piensa en qué antídoto del modelo VUCA es más apropiado para este tipo de situación (${getScenarioType(scenarioNum)}). Inténtalo de nuevo.`);
+                input.focus();
+            }
+        }
+
+        function getScenarioType(scenarioNum) {
+            const types = {
+                1: 'Incertidumbre',
+                2: 'Volatilidad',
+                3: 'Complejidad'
+            };
+            return types[scenarioNum];
+        }
+
+        const questions = [
+            {
+                id: 1,
+                text: "Ante la caída del 20% del valor de la startup por el lanzamiento de drones de la competencia (Volatilidad), ¿cuál es la acción más estratégica de un administrador con \"Visión\"?",
+                options: [
+                    { id: 'a', text: 'Liquidar activos de inmediato para evitar mayores pérdidas financieras.' },
+                    { id: 'b', text: 'Reafirmar a los inversionistas el propósito de largo plazo y la propuesta de valor única de la empresa.' },
+                    { id: 'c', text: 'Cambiar el modelo de negocio ese mismo día para copiar el uso de drones.' },
+                    { id: 'd', text: 'Ignorar la caída y esperar a que el mercado se regule solo sin emitir comunicados.' }
+                ],
+                correctAnswer: 'b',
+                feedback: {
+                    correct: "¡Excelente! En entornos VOLÁTILES, la Visión actúa como ancla estratégica. Un líder no reacciona al pánico del mercado con decisiones precipitadas, sino que reafirma el propósito y diferenciación de la empresa. Fast-Delivery no puede competir en precio con drones, pero sí puede destacar su valor en confianza, seguridad y servicios personalizados que la tecnología no puede replicar. La visión mantiene al equipo e inversionistas enfocados en el largo plazo.",
+                    incorrect: "La respuesta correcta es (b). En contextos VOLÁTILES, la VISIÓN es el antídoto. Liquidar activos (a) es una reacción de pánico que destruye valor. Copiar drones inmediatamente (c) es imposible operativamente y abandona tu ventaja competitiva. Ignorar la crisis (d) genera más incertidumbre. Un líder con visión reafirma el propósito único de la empresa y comunica claramente por qué su propuesta de valor sigue siendo relevante, incluso ante disrupciones tecnológicas."
+                }
+            },
+            {
+                id: 2,
+                text: "El gobierno anuncia una ley laboral sorpresa sin dar detalles técnicos claros (Incertidumbre). Según el modelo discutido en clase, ¿qué debe priorizar el gerente antes de tomar decisiones drásticas?",
+                options: [
+                    { id: 'a', text: 'La Agilidad, cambiando todos los contratos a planilla en menos de 24 horas.' },
+                    { id: 'b', text: 'La Claridad, emitiendo un comunicado oficial asegurando que la ley no afectará los costos.' },
+                    { id: 'c', text: 'El Entendimiento (Understanding), analizando la ley con expertos para reducir la falta de información.' },
+                    { id: 'd', text: 'La Resiliencia, aceptando el impacto financiero y asumiendo que las multas son inevitables.' }
+                ],
+                correctAnswer: 'c',
+                feedback: {
+                    correct: "¡Correcto! Ante la INCERTIDUMBRE (falta de información clara), el antídoto es el ENTENDIMIENTO. No puedes tomar decisiones estratégicas sin datos confiables. El gerente debe consultar con expertos legales, analizar el decreto, dialogar con gremios empresariales y buscar clarificaciones oficiales antes de comprometer S/ 2.8 millones mensuales. Actuar sin entender el contexto puede llevar a decisiones costosas e irreversibles. El entendimiento reduce la niebla y permite decisiones informadas.",
+                    incorrect: "La respuesta correcta es (c). La INCERTIDUMBRE se combate con ENTENDIMIENTO. Cambiar contratos en 24 horas sin analizar (a) puede quebrar la empresa innecesariamente. Emitir comunicados sin fundamento (b) genera falsas expectativas. Aceptar multas sin investigar (d) es rendirse antes de luchar. En situaciones de vacío legal, lo primero es reducir la incertidumbre mediante análisis riguroso con expertos, interpretación legal y búsqueda de información confiable antes de actuar."
+                }
+            },
+            {
+                id: 3,
+                text: "En el fallo del algoritmo por el tráfico municipal, ¿por qué la \"Agilidad\" es más valiosa que buscar un \"Entendimiento\" profundo del error técnico en ese momento?",
+                options: [
+                    { id: 'a', text: 'Porque el análisis profundo toma un tiempo crítico que la empresa no tiene mientras pierde clientes.' },
+                    { id: 'b', text: 'Porque los algoritmos municipales son imposibles de entender por un administrador de carrera.' },
+                    { id: 'c', text: 'Porque la agilidad elimina la necesidad de compensar o pedir disculpas a los usuarios afectados.' },
+                    { id: 'd', text: 'Porque el administrador no debe involucrarse en problemas que competen únicamente al área de tecnología.' }
+                ],
+                correctAnswer: 'a',
+                feedback: {
+                    correct: "¡Perfecto! La AGILIDAD se prioriza cuando el costo de la demora es mayor que el costo de una solución imperfecta. Con el NPS cayendo de 68 a 22 puntos y el rating en Play Store desplomándose, cada minuto sin actuar destruye la reputación de la empresa. El administrador implementa un plan de contingencia (Google Maps + cupones) para detener la hemorragia de clientes, aunque no sea la solución perfecta. Luego puede investigar el error técnico. En crisis, primero se apaga el incendio, después se investiga la causa.",
+                    incorrect: "La respuesta correcta es (a). La AGILIDAD es vital cuando el tiempo es el recurso más escaso. Mientras el equipo investiga profundamente el conflicto entre algoritmos, la empresa pierde 340 clientes molestos por minuto. El administrador debe actuar rápido con soluciones imperfectas pero efectivas (plan de contingencia) para detener el daño reputacional. La agilidad no significa ignorancia técnica (b), ni evitar disculpas (c), ni desligarse de la crisis (d). Significa priorizar la velocidad de respuesta cuando la supervivencia de la relación con el cliente está en juego."
+                }
+            },
+            {
+                id: 4,
+                text: "¿Cuál de las siguientes situaciones del caso representa mejor el concepto de \"Complejidad\" organizacional?",
+                options: [
+                    { id: 'a', text: 'El hecho aislado de que las acciones de la startup bajen un 20%.' },
+                    { id: 'b', text: 'La interconexión entre las fallas de la IA, los retrasos de entrega, el NPS bajo y la reputación en redes.' },
+                    { id: 'c', text: 'El anuncio de una nueva ley laboral por parte del Ministerio de Trabajo.' },
+                    { id: 'd', text: 'El sentimiento de temor y pánico que tienen los inversionistas ante la nueva tecnología.' }
+                ],
+                correctAnswer: 'b',
+                feedback: {
+                    correct: "¡Excelente comprensión! La COMPLEJIDAD organizacional se refiere a sistemas con múltiples variables interconectadas donde un problema genera efectos en cascada. En el Escenario 3, el fallo de la IA municipal no es un problema aislado: genera retrasos → retrasos afectan el NPS → NPS bajo genera reclamos → reclamos no atendidos dañan el rating → rating bajo reduce descargas futuras. Son 5 problemas conectados que se retroalimentan. La complejidad requiere pensamiento sistémico y soluciones que ataquen múltiples frentes simultáneamente.",
+                    incorrect: "La respuesta correcta es (b). La COMPLEJIDAD se manifiesta cuando múltiples elementos del sistema están interconectados y un fallo genera efectos en cascada. (a) es un evento único, no complejo. (c) es incertidumbre, no complejidad. (d) es volatilidad emocional. En cambio, (b) muestra cómo la IA fallida desencadena una reacción en cadena: retrasos → NPS colapsado → reclamos → rating destruido → pérdida de clientes futuros. Cada elemento afecta al siguiente, creando un sistema complejo que requiere intervención en múltiples puntos simultáneamente."
+                }
+            },
+            {
+                id: 5,
+                text: "Si decides simplificar los procesos internos y dar instrucciones directas al equipo para eliminar el \"ruido\" y la confusión durante la crisis, ¿qué antídoto del modelo discutido en clase estás aplicando?",
+                options: [
+                    { id: 'a', text: 'Visión.' },
+                    { id: 'b', text: 'Agilidad.' },
+                    { id: 'c', text: 'Claridad.' },
+                    { id: 'd', text: 'Empatía.' }
+                ],
+                correctAnswer: 'c',
+                feedback: {
+                    correct: "¡Correcto! La CLARIDAD es el antídoto contra la ambigüedad y la confusión organizacional. En crisis, los equipos necesitan instrucciones simples, directas y sin ruido para poder ejecutar sin parálisis por análisis. Simplificar procesos, definir prioridades claras y comunicar con precisión qué hacer, quién lo hace y cuándo, elimina la ambigüedad que paraliza la acción. La claridad no es simplismo, es precisión comunicacional que permite que todos remen en la misma dirección sin dudas ni malinterpretaciones.",
+                    incorrect: "La respuesta correcta es (c) CLARIDAD. Cuando simplificas procesos y das instrucciones directas para eliminar confusión, estás aplicando CLARIDAD como antídoto a la ambigüedad. La Visión (a) define el propósito de largo plazo. La Agilidad (b) se refiere a velocidad de respuesta. La Empatía (d) no es parte del modelo discutido en clase (los antídotos son: Visión, Entendimiento, Claridad y Agilidad). En crisis, la claridad comunicacional evita que los equipos se paralicen por instrucciones confusas o contradictorias."
+                }
+            }
+        ];
+
+        let userAnswers = {};
+        let currentQuestionIndex = 0;
+
+        function initQuiz() {
+            const quizContainer = document.getElementById('quiz');
+            questions.forEach((question, index) => {
+                const questionHTML = `
+                    <div class="question-container" id="question-${question.id}">
+                        <div class="question-header">
+                            <div class="question-number">${question.id}</div>
+                            <div class="question-text">${question.text}</div>
+                        </div>
+                        <div class="options">
+                            ${question.options.map(option => `
+                                <div class="option" id="option-${question.id}-${option.id}">
+                                    <input type="radio" 
+                                           id="q${question.id}-${option.id}" 
+                                           name="question-${question.id}" 
+                                           value="${option.id}"
+                                           onchange="handleAnswer(${question.id}, '${option.id}')">
+                                    <label for="q${question.id}-${option.id}">${option.id}) ${option.text}</label>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <button class="submit-btn" id="submit-${question.id}" onclick="submitAnswer(${question.id})">
+                            Verificar Respuesta
+                        </button>
+                        <div class="feedback" id="feedback-${question.id}">
+                            <div class="feedback-title" id="feedback-title-${question.id}"></div>
+                            <div id="feedback-text-${question.id}"></div>
+                        </div>
+                    </div>
+                `;
+                quizContainer.innerHTML += questionHTML;
+            });
+        }
+
+        function handleAnswer(questionId, answerId) {
+            userAnswers[questionId] = answerId;
+            const submitBtn = document.getElementById(`submit-${questionId}`);
+            submitBtn.classList.add('show');
+        }
+
+        function submitAnswer(questionId) {
+            const question = questions.find(q => q.id === questionId);
+            const userAnswer = userAnswers[questionId];
+            const isCorrect = userAnswer === question.correctAnswer;
+
+            // Deshabilitar todas las opciones
+            const options = document.querySelectorAll(`input[name="question-${questionId}"]`);
+            options.forEach(option => {
+                option.disabled = true;
+                const optionDiv = document.getElementById(`option-${questionId}-${option.value}`);
+                
+                if (option.value === question.correctAnswer) {
+                    optionDiv.classList.add('correct');
+                } else if (option.value === userAnswer && !isCorrect) {
+                    optionDiv.classList.add('incorrect');
+                }
+            });
+
+            // Mostrar retroalimentación
+            const feedback = document.getElementById(`feedback-${questionId}`);
+            const feedbackTitle = document.getElementById(`feedback-title-${questionId}`);
+            const feedbackText = document.getElementById(`feedback-text-${questionId}`);
+            
+            feedback.classList.add('show');
+            feedback.classList.add(isCorrect ? 'correct' : 'incorrect');
+            feedbackTitle.textContent = isCorrect ? '✓ ¡Respuesta Correcta!' : '✗ Respuesta Incorrecta';
+            feedbackText.textContent = isCorrect ? question.feedback.correct : question.feedback.incorrect;
+
+            // Ocultar botón de submit
+            const submitBtn = document.getElementById(`submit-${questionId}`);
+            submitBtn.style.display = 'none';
+
+            // Marcar contenedor como respondido
+            const container = document.getElementById(`question-${questionId}`);
+            container.classList.add('answered');
+
+            // Verificar si todas las preguntas fueron respondidas
+            checkAllAnswered();
+        }
+
+        function checkAllAnswered() {
+            const allAnswered = questions.every(q => userAnswers[q.id] !== undefined);
+            
+            if (allAnswered) {
+                // Esperar un momento antes de mostrar resultados
+                setTimeout(showResults, 1000);
+            }
+        }
+
+        function showResults() {
+            let correctCount = 0;
+            questions.forEach(question => {
+                if (userAnswers[question.id] === question.correctAnswer) {
+                    correctCount++;
+                }
+            });
+
+            const score = document.getElementById('score');
+            const performanceMessage = document.getElementById('performance-message');
+            const results = document.getElementById('results');
+
+            score.textContent = `${correctCount}/5`;
+
+            let message = '';
+            let emoji = '';
+            if (correctCount === 5) {
+                emoji = '🏆';
+                message = 'Excelente dominio del modelo VUCA Prime. Demuestras una comprensión profunda de cómo gestionar relaciones organizacionales en entornos de alta incertidumbre.';
+            } else if (correctCount >= 4) {
+                emoji = '🎯';
+                message = 'Muy buen desempeño. Comprendes los principios fundamentales de gestión en entornos VUCA. Revisa las retroalimentaciones para profundizar en los conceptos que presentaron dificultad.';
+            } else if (correctCount >= 3) {
+                emoji = '📚';
+                message = 'Conocimiento adecuado de los conceptos básicos. Te recomiendo revisar las retroalimentaciones detalladas y analizar cómo cada antídoto VUCA se aplica en situaciones específicas.';
+            } else {
+                emoji = '💪';
+                message = 'Es importante profundizar en el modelo VUCA Prime. Revisa cuidadosamente el caso y las retroalimentaciones. Considera cómo la Visión, Entendimiento, Claridad y Agilidad se aplican a diferentes tipos de crisis organizacionales.';
+            }
+
+            performanceMessage.innerHTML = `${emoji}<br>${message}`;
+            results.classList.add('show');
+
+            // Scroll suave hacia resultados
+            results.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            
+            // Reiniciar escenarios
+            for (let i = 1; i <= 3; i++) {
+                const input = document.getElementById(`scenario${i}-input`);
+                const answer = document.getElementById(`scenario${i}-answer`);
+                const submitBtn = document.querySelector(`#scenario${i}-input + .scenario-submit`);
+                
+                if (input) {
+                    input.value = '';
+                    input.disabled = false;
+                    input.style.borderColor = '#ddd';
+                    input.style.background = 'white';
+                }
+                
+                if (answer) {
+                    answer.classList.remove('show');
+                }
+                
+                if (submitBtn) {
+                    submitBtn.style.display = 'inline-block';
+                }
+            }
+            
+            // Limpiar todas las preguntas
+            questions.forEach(question => {
+                // Habilitar opciones
+                const options = document.querySelectorAll(`input[name="question-${question.id}"]`);
+                options.forEach(option => {
+                    option.disabled = false;
+                    option.checked = false;
+                    const optionDiv = document.getElementById(`option-${question.id}-${option.value}`);
+                    optionDiv.classList.remove('correct', 'incorrect');
+                });
+
+                // Ocultar feedback
+                const feedback = document.getElementById(`feedback-${question.id}`);
+                feedback.classList.remove('show', 'correct', 'incorrect');
+
+                // Ocultar botón submit
+                const submitBtn = document.getElementById(`submit-${question.id}`);
+                submitBtn.classList.remove('show');
+
+                // Remover clase answered
+                const container = document.getElementById(`question-${question.id}`);
+                container.classList.remove('answered');
+            });
+
+            // Ocultar resultados
+            const results = document.getElementById('results');
+            results.classList.remove('show');
+
+            // Scroll al inicio
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Inicializar el quiz cuando carga la página
+        document.addEventListener('DOMContentLoaded', initQuiz);
+    </script>
+</body>
+</html>
